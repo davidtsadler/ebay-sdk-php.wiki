@@ -9,3 +9,7 @@ There are [guides](http://devbay.net/sdk/guides/) available.
 ## Examples
 
 Checkout the many [examples](https://github.com/davidtsadler/ebay-sdk-examples) of using the SDK.
+
+## Roadmap
+
+Please see the [Roadmap](https://github.com/davidtsadler/ebay-sdk-php/wiki/Roadmap) for information on future updates to the SDK.
