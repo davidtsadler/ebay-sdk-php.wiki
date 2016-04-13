@@ -1,4 +1,4 @@
-## Planned release date 2016-06-06
+## [Planned release date 2016-06-06](https://github.com/davidtsadler/ebay-sdk-php/milestones/Sophie)
 
 Below are the planned updates that will be included in this release. Note that updates can slip into future releases if they are not completed in time.
 
