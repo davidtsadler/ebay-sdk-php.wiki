@@ -127,6 +127,9 @@ $service = new FindingService([
 
 These changes are necessary so that the SDK can support asynchronous requests.
 
-### Method callOperation Removed.
+### Method callOperation Renamed.
 
 The protected method `\DTS\eBaySDK\Services::BaseService::callOperation` has been removed. Code that called this method will now need to call `callOperationAsync(...)->wait()` instead.
+
+### Class Handler Removed.
+The class [\DTS\eBaySDK\Handler](https://github.com/davidtsadler/ebay-sdk-php/blob/master/src/Handler.php) will be renamed to \DTS\eBaySDK\HttpHandler. This change is due to renaming the `Handler` configuration option to `httpHandler`.
