@@ -106,7 +106,7 @@ Control the SSL certificate verification behavior of the request.
 
 ### Handler Configuration Option Removed
 
-The [Handler](http://devbay.net/sdk/guides/guide/configuration.html#handler) configuration option has been replaced by a new option called `httpHandler`. A httpHandler will be expected to accept a `Psr\Http\Message\RequestInterface` object and an array of `httpOptions`, and return a `GuzzleHttp\Promise\PromiseInterface` object that is fulfilled with a `Psr\Http\Message\ResponseInterface` object or rejected with an exception.
+The `Handler` configuration option has been replaced by a new option called `httpHandler`. A [httpHandler](http://devbay.net/sdk/guides/guide/configuration.html#httpHandler) will be expected to accept a `Psr\Http\Message\RequestInterface` object and an array of `httpOptions`, and return a `GuzzleHttp\Promise\PromiseInterface` object that is fulfilled with a `Psr\Http\Message\ResponseInterface` object or rejected with an exception.
 
 ```php
 use DTS\eBaySDK\Finding\Services\FindingService;
