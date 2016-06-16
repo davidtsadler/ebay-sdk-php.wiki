@@ -4,7 +4,7 @@ Below are the updates that included in this release.
  
 ## New Features
 
-### [Asynchronous Requests](https://github.com/davidtsadler/ebay-sdk-php/issues/24)
+### [Asynchronous Requests](http://devbay.net/sdk/guides/getting-started/basic-usage.html#asynchronous-requests)
 
 The SDK now support asynchronous requests in your projects. This is done by implementing an *Async* version of each of the service operations. For example,
 
@@ -24,7 +24,7 @@ $response->then(function ($result) {
 });
 ```
 
-### [httpOptions configuration option](https://github.com/davidtsadler/ebay-sdk-php/issues/30)
+### [httpOptions configuration option](http://devbay.net/sdk/guides/guide/configuration.html#httpoptions)
 
 An array of HTTP options that will be passed to the HTTP client. The SDK supports the following options:
 
@@ -106,7 +106,7 @@ Control the SSL certificate verification behavior of the request.
 
 ### Handler Configuration Option Removed
 
-The `Handler` configuration option has been replaced by a new option called `httpHandler`. A [httpHandler](http://devbay.net/sdk/guides/guide/configuration.html#httpHandler) will be expected to accept a `Psr\Http\Message\RequestInterface` object and an array of `httpOptions`, and return a `GuzzleHttp\Promise\PromiseInterface` object that is fulfilled with a `Psr\Http\Message\ResponseInterface` object or rejected with an exception.
+The `Handler` configuration option has been replaced by a new option called `httpHandler`. A [httpHandler](http://devbay.net/sdk/guides/guide/configuration.html#httphandler) will be expected to accept a `Psr\Http\Message\RequestInterface` object and an array of `httpOptions`, and return a `GuzzleHttp\Promise\PromiseInterface` object that is fulfilled with a `Psr\Http\Message\ResponseInterface` object or rejected with an exception.
 
 ```php
 use DTS\eBaySDK\Finding\Services\FindingService;
@@ -132,4 +132,4 @@ These changes were necessary so that the SDK could support asynchronous requests
 The protected method `\DTS\eBaySDK\Services::BaseService::callOperation` has been removed. Code that called this method will now need to call `callOperationAsync(...)->wait()` instead.
 
 ### Class Handler Removed.
-The class [\DTS\eBaySDK\Handler](https://github.com/davidtsadler/ebay-sdk-php/blob/master/src/Handler.php) has been renamed to \DTS\eBaySDK\HttpHandler. This change is due to renaming the `Handler` configuration option to `httpHandler`.
+The class `\DTS\eBaySDK\Handler` has been renamed to \DTS\eBaySDK\HttpHandler. This change is due to renaming the `Handler` configuration option to `httpHandler`.
