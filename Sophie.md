@@ -1,6 +1,6 @@
 ## [Released 2016-06-04](https://github.com/davidtsadler/ebay-sdk-php/releases/tag/5.0.0)
 
-Below are the updates that included in this release.
+Below are the updates included in this release.
  
 ## New Features
 
