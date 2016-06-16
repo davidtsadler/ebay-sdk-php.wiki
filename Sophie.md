@@ -1,12 +1,12 @@
-## [Planned release date 2016-06-06](https://github.com/davidtsadler/ebay-sdk-php/milestones/Sophie)
+## [Released 2016-06-04](https://github.com/davidtsadler/ebay-sdk-php/releases/tag/5.0.0)
 
-Below are the planned updates that will be included in this release. Note that updates can slip into future releases if they are not completed in time.
-
+Below are the updates that included in this release.
+ 
 ## New Features
 
 ### [Asynchronous Requests](https://github.com/davidtsadler/ebay-sdk-php/issues/24)
 
-The SDK will support asynchronous requests in your projects. This will be done by implementing an *Async* version of each of the service operations. For example,
+The SDK now support asynchronous requests in your projects. This is done by implementing an *Async* version of each of the service operations. For example,
 
 ```php
 // Synchronous request. 
@@ -104,9 +104,9 @@ Control the SSL certificate verification behavior of the request.
 
 ## Breaking Changes
 
-### Handler Configuration Option Revmoed
+### Handler Configuration Option Removed
 
-The [Handler](http://devbay.net/sdk/guides/guide/configuration.html#handler) configuration option will be replaced by a new option called `httpHandler`. In future a httpHandler will be expected to accept a `Psr\Http\Message\RequestInterface` object and an array of `httpOptions`, and return a `GuzzleHttp\Promise\PromiseInterface` object that is fulfilled with a `Psr\Http\Message\ResponseInterface` object or rejected with an exception.
+The [Handler](http://devbay.net/sdk/guides/guide/configuration.html#handler) configuration option has been replaced by a new option called `httpHandler`. A httpHandler will be expected to accept a `Psr\Http\Message\RequestInterface` object and an array of `httpOptions`, and return a `GuzzleHttp\Promise\PromiseInterface` object that is fulfilled with a `Psr\Http\Message\ResponseInterface` object or rejected with an exception.
 
 ```php
 use DTS\eBaySDK\Finding\Services\FindingService;
@@ -125,11 +125,11 @@ $service = new FindingService([
 ]);
 ```
 
-These changes are necessary so that the SDK can support asynchronous requests.
+These changes were necessary so that the SDK could support asynchronous requests.
 
 ### Method callOperation Renamed.
 
 The protected method `\DTS\eBaySDK\Services::BaseService::callOperation` has been removed. Code that called this method will now need to call `callOperationAsync(...)->wait()` instead.
 
 ### Class Handler Removed.
-The class [\DTS\eBaySDK\Handler](https://github.com/davidtsadler/ebay-sdk-php/blob/master/src/Handler.php) will be renamed to \DTS\eBaySDK\HttpHandler. This change is due to renaming the `Handler` configuration option to `httpHandler`.
+The class [\DTS\eBaySDK\Handler](https://github.com/davidtsadler/ebay-sdk-php/blob/master/src/Handler.php) has been renamed to \DTS\eBaySDK\HttpHandler. This change is due to renaming the `Handler` configuration option to `httpHandler`.
