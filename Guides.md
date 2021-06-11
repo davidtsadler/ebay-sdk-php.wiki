@@ -1,9 +1,9 @@
 The eBay SDK for PHP enables PHP developers to use the eBay API in their PHP code, and build software using services such as Finding, Trading, Shopping, etc.
 
-## Getting Started
+## [Getting Started](https://github.com/davidtsadler/ebay-sdk-php/wiki/Getting-Started)
 
-* Requirements
-* Installation
+* [Requirements](https://github.com/davidtsadler/ebay-sdk-php/wiki/Requirements)
+* [Installation](https://github.com/davidtsadler/ebay-sdk-php/wiki/Installation)
 * Basic SDK Usage
 * Supported Services
 * Versioning
