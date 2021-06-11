@@ -27,3 +27,5 @@ The SDK supports many of the different API services that eBay provide. The vario
 * [Return Management](http://developer.ebay.com/Devzone/return-management/CallRef/index.html) `DTS\eBaySDK\ReturnManagement`
 * [Shopping](http://developer.ebay.com/DevZone/shopping/docs/CallRef/index.html) `DTS\eBaySDK\Shopping`
 * [Trading](http://developer.ebay.com/Devzone/XML/docs/Reference/eBay/index.html) `DTS\eBaySDK\Trading`
+
+[<< Basic SDK Usage](https://github.com/davidtsadler/ebay-sdk-php/wiki/Basic-SDK-Usage) | [Verioning >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/Versioning)
