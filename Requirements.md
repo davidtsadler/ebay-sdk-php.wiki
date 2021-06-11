@@ -26,3 +26,5 @@ echo $item->Storefront->StoreCategoryID;
 ```
 
 On 64 bit systems, assuming you have built the 64 bit version of PHP, the above code would work as expected and output the value 51874727017. However, on 32 bit systems the value 335119465 would be displayed. The reason for this issue is that the largest possible integer value for 32 bit systems is 2147483647. Assigning a value greater than this results in an integer overflow. For 64 bit systems the largest possible integer value is 9223372036854775807 which means that API values using the [long schema type](http://www.w3.org/TR/xmlschema-2/) are handled correctly by the SDK.
+
+[<< Getting Started]](https://github.com/davidtsadler/ebay-sdk-php/wiki/Getting-Started) | [Installation >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/Installation)
