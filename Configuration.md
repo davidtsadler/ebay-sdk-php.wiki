@@ -78,7 +78,7 @@ $shopping = new ShoppingService();
 
 > Warning
 >
-> You should specify an apiVerion in your production code and not leave it to the > default value that is provided by the SDK as you code will be dependant upon a value > that will changed when the SDK is updated.
+> You should specify an apiVerion in your production code and not leave it to the default value that is provided by the SDK as you code will be dependant upon a value > that will changed when the SDK is updated.
 
 ### authorization
 
@@ -93,16 +93,16 @@ All eBay RESTful services use OAuth 2.0 access tokens for application authentica
 > The Trading service can accept both an OAuth and Auth'n'auth token. The OAuth token > will be used by the SDK if both are specified.
 
 ### authToken
-Type
-string
-Services
-BulkDataExchange, BusinessPoliciesManagement, Feedback, FileTransfer, PostOrder, RelatedItemsManagement, ResolutionCaseManagement, ReturnManagement, Trading.
-Required
-true, except for the Trading service.
-Some services require an Auth'n'auth token before you can perform operations on behalf of an eBay user. This token can be provided via the authToken option.
+
+* Type `string`
+* Services `BulkDataExchange, BusinessPoliciesManagement, Feedback, FileTransfer, PostOrder, RelatedItemsManagement, ResolutionCaseManagement, ReturnManagement, Trading`.
+* Required true, except for the Trading service.
+
+Some services require an Auth'n'auth token before you can perform operations on behalf of an eBay user. This token can be provided via the `authToken` option.
 
 The Trading service is different to other services in that the Auth'n'auth token can be passed as a configuration option or via the actual request object. Use which ever method is suitable for your project requirements.
 
+```php
 use DTS\eBaySDK\Trading\Types;
 use DTS\eBaySDK\Trading\Services;
 
@@ -117,34 +117,42 @@ $request = new Types\GeteBayOfficialTimeRequestType();
  */
 $request->RequesterCredentials = new Types\CustomSecurityHeaderType();
 $request->RequesterCredentials->eBayAuthToken = '<AUTH TOKEN>';
-compressResponse
-Type
-bool
-Some API responses can return a very large payload. Pass true to submit all requests with the HTTP header Accept-Encoding: application/gzip. Note that not all API operations will return a gzip response.
+```
 
-contextualLocation
-Type
-string
-Services
-Browse
+### compressResponse
+
+* Type `bool`
+
+Some API responses can return a very large payload. Pass true to submit all requests with the HTTP header `Accept-Encoding: application/gzip`. Note that not all API operations will return a gzip response.
+
+### contextualLocation
+
+* Type `string`
+* Services `Browse`
+
 Required by some operations in the Browse service. Increases the accuracy of the estimated delivery window information and is needed for the calculated shipping information. When using this header, you must include the country code and you also include the zip code if zip codes are used in that country.
 
+```php
 use DTS\eBaySDK\Browse\Services\BrowseService;
 
 $service = new BrowseService([
   'contextualLocation' => 'country=US,zip=19406'
 ]);
-credentials
-Type
-array|DTS\eBaySDK\Credentials\CredentialsInterface|callable
-Services
-BulkDataExchange, BusinessPoliciesManagement, Feedback, FileTransfer, Finding, HalfFinding, Merchandising, OAuth, Product, ProductMetadata, RelatedItemsManagement, ResolutionCaseManagement, ReturnManagement, Shopping, Trading.
+```
+
+### credentials
+
+* Type `array|DTS\eBaySDK\Credentials\CredentialsInterface|callable`
+* Services `BulkDataExchange, BusinessPoliciesManagement, Feedback, FileTransfer, Finding, HalfFinding, Merchandising, OAuth, Product, ProductMetadata, RelatedItemsManagement, ResolutionCaseManagement, ReturnManagement, Shopping, Trading`.
+
 Provide your "Application ID", "Certificate ID", and "Developer ID" credentials that are required when using the eBay API. If you do not provide any credentials the SDK will attempt to load them in the following order:
 
-Load from environment variables.
-Load from a credentials ini file.
+1. Load from environment variables.
+2. Load from a credentials ini file.
+
 You can hardcode your credentials via an associative array of "appId", "certId", and "devId" key value pairs.
 
+```php
 use DTS\eBaySDK\Finding\Services\FindingService;
 
 $service = new FindingService([
@@ -156,8 +164,11 @@ $service = new FindingService([
         'devId'  => '333'
     ]
 ]);
-You can also pass an instance of the DTS\eBaySDK\Credentials\CredentialsInterface interface.
+```
 
+You can also pass an instance of the `DTS\eBaySDK\Credentials\CredentialsInterface` interface.
+
+```php
 use DTS\eBaySDK\Credentials\Credentials;
 use DTS\eBaySDK\Finding\Services\FindingService;
 
@@ -168,8 +179,11 @@ $service = new FindingService([
     'globalId'    => 'EBAY-US',
     'credentials' => $credentials
 ]);
+```
+
 Pass a callable credentials provider function to create credentials using a function.
 
+```php
 use DTS\eBaySDK\Credentials\Credentials;
 use DTS\eBaySDK\Finding\Services\FindingService;
 
@@ -182,23 +196,33 @@ $service = new FindingService([
     'globalId'    => 'EBAY-US',
     'credentials' => $provider
 ]);
-More information about providing credentials to a client can be found in the Credentials guide.
+```
 
-Note
+More information about providing credentials to a client can be found in the [Credentials guide](https://github.com/davidtsadler/ebay-sdk-php/wiki/Credentials).
 
-Credentials must be valid for the eBay environment that you are using. Sandbox and production credentials are not interchangeable.
+> Note
+>
+> Credentials must be valid for the eBay environment that you are using. Sandbox and > production credentials are not interchangeable.
 
-debug
-Type
-bool|array
-Pass true to have the SDK output debug information about the request and response. Alternatively an associative array can be provided with the following keys:
+### debug
 
-logfn (callable)
-Pass a function that takes a single string parameter. This function is called every time the SDK wishes to output some debug information. By default the SDK uses PHP's echo function.
-scrub_credentials (bool)
-Before passing any information to logfn the SDK removes any references to your API credentials. This is to prevent sensitive information from been accidently exposed. Set this to false to disable this scrubbing.
-scrub_strings (array)
-Associative array of regular expressions mapped to replacement strings. If scrub_credentials is true these additional strings will be used to remove senestive information from the debug messages.
+* Type `bool|array`
+
+Pass `true` to have the SDK output debug information about the request and response. Alternatively an associative array can be provided with the following keys:
+
+**logfn (callable)**
+
+Pass a function that takes a single string parameter. This function is called every time the SDK wishes to output some debug information. By default the SDK uses PHP's `echo` function.
+
+**scrub_credentials (bool)**
+
+Before passing any information to `login` the SDK removes any references to your API credentials. This is to prevent sensitive information from been accidently exposed. Set this to false to disable this scrubbing.
+
+**scrub_strings (array)**
+
+Associative array of regular expressions mapped to replacement strings. If `scrub_credentials` is `true` these additional strings will be used to remove senestive information from the debug messages.
+
+```php
 use DTS\eBaySDK\Finding\Services\FindingService;
 
 $service = new FindingService([
@@ -213,13 +237,14 @@ $service = new FindingService([
         ]
     ]
 ]);
-globalId
-Type
-string
-Services
-BusinessPoliciesManagement, Finding, HalfFinding, Merchandising, Product, ProductMeta, RelatedItemsManagement, ResolutionCaseManagement, ReturnManagement.
-Required For
-BusinessPoliciesManagement
+```
+
+### globalId
+
+* Type `string`
+* Services `BusinessPoliciesManagement, Finding, HalfFinding, Merchandising, Product, ProductMeta, RelatedItemsManagement, ResolutionCaseManagement, ReturnManagement`.
+* Required For `BusinessPoliciesManagement`
+
 The unique string identifier for the eBay site your API requests are to be sent to. For example, you would pass the value EBAY-US to specify the eBay US site. A complete list of eBay global IDs is available.
 
 httpHandler
