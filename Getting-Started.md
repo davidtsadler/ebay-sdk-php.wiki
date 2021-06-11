@@ -4,11 +4,11 @@ The following guides will help you get up and running with the eBay SDK for PHP.
   * [Minimum requirements](https://github.com/davidtsadler/ebay-sdk-php/wiki/Requirements#minimum-requirements)
   * [Checking requirements](https://github.com/davidtsadler/ebay-sdk-php/wiki/Requirements#checking-requirements)
   * [Using the SDK with 32 bit systems](https://github.com/davidtsadler/ebay-sdk-php/wiki/Requirements#using-the-sdk-with-32-bit-systems)
-* Installation
-  * Installing via Composer
-  * Installing via Phar
-  * Installing via Zip
-*Basic SDK Usage
+* [Installation](https://github.com/davidtsadler/ebay-sdk-php/wiki/Installation)
+  * [Installing via Composer](https://github.com/davidtsadler/ebay-sdk-php/wiki/Installation#installing-via-composer)
+  * [Installing via Phar](https://github.com/davidtsadler/ebay-sdk-php/wiki/Installation#installing-via-phar)
+  * [Installing via Zip](https://github.com/davidtsadler/ebay-sdk-php/wiki/Installation#installing-via-zip)
+* Basic SDK Usage
   * Including the SDK
   * Usage Summary
   * Creating a Service
