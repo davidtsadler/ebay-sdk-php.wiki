@@ -154,4 +154,4 @@ if ($response->ack !== 'Success') {
 }
 ```
 
-[<< Installation](https://github.com/davidtsadler/ebay-sdk-php/wiki/Installation) | [Basic SDK Usage](https://github.com/davidtsadler/ebay-sdk-php/wiki/Supported-Services)
+[<< Installation](https://github.com/davidtsadler/ebay-sdk-php/wiki/Installation) | [Basic SDK Usage >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/Supported-Services)
