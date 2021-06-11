@@ -18,7 +18,7 @@ The following guides will help you get up and running with the eBay SDK for PHP.
   * [Asynchronous Requests](https://github.com/davidtsadler/ebay-sdk-php/wiki/Basic-SDK-Usage#asynchronous-requests)
   * [Working with Responses](https://github.com/davidtsadler/ebay-sdk-php/wiki/Basic-SDK-Usage#working-with-responses)
 * Supported Services
-  *Namespaces
+  * Namespaces
 * Versioning
   * Current Version
   * Service Versions
