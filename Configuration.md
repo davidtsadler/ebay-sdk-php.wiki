@@ -40,11 +40,13 @@ Affiliate parameter for applications that have registered on the [eBay Partner N
 
 Affiliate parameter for applications that have registered on the [eBay Partner Network](https://partnernetwork.ebay.com/).
 
-apiVersion
-Type
-string
+### apiVersion
+
+* Type `string`
+
 Each of the services offered by eBay have a version number. Use this optional configuration to specify the API version that is supported by your application.
 
+```php
 use DTS\eBaySDK\Finding\Services\FindingService;
 use DTS\eBaySDK\Trading\Services\TradingService;
 
@@ -61,32 +63,36 @@ $finding = new FindingService([
 $trading = new TradingService([
     'apiVersion' => '951'
 ]);
-If you do not provide a version number the SDK will default to the value that is currently specified in the class constant <SERVICE CLASS>::API_VERSION.
+```
 
+If you do not provide a version number the SDK will default to the value that is currently specified in the class constant `<SERVICE CLASS>::API_VERSION`.
+
+```php
 use DTS\eBaySDK\Shopping\Services\ShoppingService;
 
 /**
  * apiVerion will default to the value in ShoppingService::API_VERSION.
  */
 $shopping = new ShoppingService();
-Warning
+```
 
-You should specify an apiVerion in your production code and not leave it to the default value that is provided by the SDK as you code will be dependant upon a value that will changed when the SDK is updated.
+> Warning
+>
+> You should specify an apiVerion in your production code and not leave it to the > default value that is provided by the SDK as you code will be dependant upon a value > that will changed when the SDK is updated.
 
-authorization
-Type
-string
-Services
-Account, Analytics, Browse, Feed, Fulfillment, Inventory, Marketing, Metadata, Order, Trading, Taxonomy
-Required
-true, except for the Trading service.
-All eBay RESTful services use OAuth 2.0 access tokens for application authentication and user authorization. The token passed via authorization can be either an User or Application token. You must ensure that the token has the require scope for the operation that you are calling.
+### authorization
 
-Warning
+* Type `string`
+* Services `Account, Analytics, Browse, Feed, Fulfillment, Inventory, Marketing, Metadata, Order, Trading, Taxonomy`
+* Required true, except for the Trading service.
 
-The Trading service can accept both an OAuth and Auth'n'auth token. The OAuth token will be used by the SDK if both are specified.
+All eBay RESTful services use OAuth 2.0 access tokens for application authentication and user `authorization`. The token passed via authorization can be either an User or Application token. You must ensure that the token has the require scope for the operation that you are calling.
 
-authToken
+> Warning
+>
+> The Trading service can accept both an OAuth and Auth'n'auth token. The OAuth token > will be used by the SDK if both are specified.
+
+### authToken
 Type
 string
 Services
