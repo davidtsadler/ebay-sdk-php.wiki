@@ -92,8 +92,9 @@ Before sending data to the API you will need to instaniate a **request** object.
 $request = new Types\FindItemsByKeywordsRequest();
 ```
 
-Properties of the request object can then be assigned values that will be sent to the API. Note that you may have to create instances of other classes, such as DTS\eBaySDK\Finding\Types\PaginationInput, in order to build up a complete request.
+Properties of the request object can then be assigned values that will be sent to the API. Note that you may have to create instances of other classes, such as [DTS\eBaySDK\Finding\Types\PaginationInput](https://github.com/davidtsadler/ebay-sdk-php/blob/master/src/Finding/Types/PaginationInput.php), in order to build up a complete request.
 
+```php
 // Assign the keywords.
 $request->keywords = 'Harry Potter';
 
@@ -104,14 +105,21 @@ $request->paginationInput->pageNumber = 1;
 
 // Ask for the results to be sorted from high to low price.
 $request->sortOrder = 'CurrentPriceHighest';
-Calling a service operation
-You call a service operation by calling the appropriate method on the service object. There will be one method for each operation that the service provides. All methods, such as findItemsByKeywords, accept the request object as their only parameter. The SDK takes the information assigned to the properties of the request object and uses it to construct the raw XML that is sent to the API.
+```
 
+## Calling a service operation
+
+You call a service operation by calling the appropriate method on the service object. There will be one method for each operation that the service provides. All methods, such as _findItemsByKeywords_, accept the request object as their only parameter. The SDK takes the information assigned to the properties of the request object and uses it to construct the raw XML that is sent to the API.
+
+```php
 // Send the request.
 $response = $service->findItemsByKeywords($request);
-Asynchronous Requests
+```
+
+## Asynchronous Requests
 You can call an operation asynchronously by adding Async to the method's name. This will initiate the request and return a promise that is resolved with a response object or rejected with an Exception.
 
+```php
 // Send the request.
 $promise = $service->findItemsByKeywordsAsync($request);
 $promise->then(function ($response) {
@@ -119,15 +127,21 @@ $promise->then(function ($response) {
 })->otherwise(function ($reason) {
     echo 'An error occurred: '.$reason->getMessage();
 });
+```
+
 You can make a promise complete synchronously by using the wait method of the promise.
 
+``php
 // Send the request.
 $promise = $service->findItemsByKeywordsAsync($request);
 // Block until response is received.
 $response = $promise->wait();
-Working with Responses
-The result of calling a service operation is a response object that contains the data returned from the API. The SDK uses the raw XML response to assign values to the properties on the response object. The type and contents of the object depend on the service operation that was called. In this example the object will be an instance of the DTS\eBaySDK\Finding\Types\FindItemsByKeywordsResponse class.
+```
 
+## Working with Responses
+The result of calling a service operation is a **response** object that contains the data returned from the API. The SDK uses the raw XML response to assign values to the properties on the response object. The type and contents of the object depend on the service operation that was called. In this example the object will be an instance of the [DTS\eBaySDK\Finding\Types\FindItemsByKeywordsResponse](https://github.com/davidtsadler/ebay-sdk-php/blob/master/src/Finding/Types/FindItemsByKeywordsResponse.php) class.
+
+```php
 // Output the response from the API.
 if ($response->ack !== 'Success') {
     foreach ($response->errorMessage->error as $error) {
@@ -138,5 +152,6 @@ if ($response->ack !== 'Success') {
         printf("(%s) %s:%.2f\n", $item->itemId, $item->title, $item->sellingStatus->currentPrice->value);
     }
 }
+```
 
 [<< Installation](https://github.com/davidtsadler/ebay-sdk-php/wiki/Installation) | [Basic SDK Usage](https://github.com/davidtsadler/ebay-sdk-php/wiki/Supported Services)
