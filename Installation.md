@@ -39,3 +39,5 @@ You can download a zip archive from the [SDK releases](https://github.com/davidt
 ```php
 require '/path/to/downloaded/zip/ebay-sdk-php-autoloader.php';
 ```
+
+[<< Requirements](https://github.com/davidtsadler/ebay-sdk-php/wiki/Requirements) | [Basic SDK Usage]()
