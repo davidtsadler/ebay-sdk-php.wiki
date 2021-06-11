@@ -119,3 +119,5 @@ if ($response->ack !== 'Success') {
         printf("(%s) %s:%.2f\n", $item->itemId, $item->title, $item->sellingStatus->currentPrice->value);
     }
 }
+
+[<< Installation](https://github.com/davidtsadler/ebay-sdk-php/wiki/Installation) | [Basic SDK Usage](https://github.com/davidtsadler/ebay-sdk-php/wiki/Supported Services)
