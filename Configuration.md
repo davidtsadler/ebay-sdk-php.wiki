@@ -1,40 +1,44 @@
-This guide describes the service configuration options. These options can be provided in a service constructor or to the DTS\eBaySDK\Sdk class.
+This guide describes the service configuration options. These options can be provided in a service constructor or to the `DTS\eBaySDK\Sdk class`.
 
-Options
+## Options
+
 The following example shows how to pass options into the FindingService constructor.
 
+```php
 use DTS\eBaySDK\Finding\Services\FindingService;
 
 $service = new FindingService([
     'apiVersion' => '1.13.0',
     'globalId'   => 'EBAY-US'
 ]);
-Refer to the basic usage guide for information on constructing service objects.
+```
 
-Note
+Refer to the [basic usage guide](https://github.com/davidtsadler/ebay-sdk-php/wiki/Basic-SDK-Usage) for information on constructing service objects.
 
-Some configuration options are only applicable to certain services. Where this is the case the services will be noted in the documentation for the configuration option.
+> Note
+> 
+> Some configuration options are only applicable to certain services. Where this is the case the services will be noted in the documentation for the configuration option.
 
-affiliateCampaignId
-Type
-string
-Services
-Browse
-Affiliate parameter for applications that have registered on the eBay Partner Network.
+### affiliateCampaignId
 
-affiliateReferenceId
-Type
-string
-Services
-Browse
-Affiliate parameter for applications that have registered on the eBay Partner Network.
+* Type `string`
+* Services `Browse`
 
-affiliateUserId
-Type
-string
-Services
-Shopping
-Affiliate parameter for applications that have registered on the eBay Partner Network.
+Affiliate parameter for applications that have registered on the [eBay Partner Network](https://partnernetwork.ebay.com/).
+
+### affiliateReferenceId
+
+* Type `string`
+* Services `Browse`
+
+Affiliate parameter for applications that have registered on the [eBay Partner Network](https://partnernetwork.ebay.com/)].
+
+### affiliateUserId
+
+* Type `string`
+* Services `Shopping`
+
+Affiliate parameter for applications that have registered on the [eBay Partner Network](https://partnernetwork.ebay.com/).
 
 apiVersion
 Type
