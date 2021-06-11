@@ -14,7 +14,7 @@ The eBay SDK for PHP enables PHP developers to use the eBay API in their PHP cod
 * Credentials
 * Request and Response objects
 * Uploading and downloading files
-
-[Getting Started >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/Getting-Started)
 * Promises
 * JMESPath Expressions in the SDK
+
+[Getting Started >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/Getting-Started)
