@@ -131,7 +131,7 @@ $promise->then(function ($response) {
 
 You can make a promise complete synchronously by using the wait method of the promise.
 
-``php
+```php
 // Send the request.
 $promise = $service->findItemsByKeywordsAsync($request);
 // Block until response is received.
@@ -154,4 +154,4 @@ if ($response->ack !== 'Success') {
 }
 ```
 
-[<< Installation](https://github.com/davidtsadler/ebay-sdk-php/wiki/Installation) | [Basic SDK Usage](https://github.com/davidtsadler/ebay-sdk-php/wiki/Supported Services)
+[<< Installation](https://github.com/davidtsadler/ebay-sdk-php/wiki/Installation) | [Basic SDK Usage](https://github.com/davidtsadler/ebay-sdk-php/wiki/Supported-Services)
