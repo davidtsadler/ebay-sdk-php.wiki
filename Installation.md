@@ -1,28 +1,41 @@
-Depending on your project's requirements the eBay SDK for PHP can be installed through one of 3 supported methods. The recommended way is to install the SDK with Composer.
+Depending on your project's requirements the eBay SDK for PHP can be installed through one of 3 supported methods. The recommended way is to install the SDK with [Composer](https://getcomposer.org/).
 
-Installing via Composer
-Using Composer is the recommended way of installing the eBay SDK for PHP.
+## Installing via Composer
 
-Composer is a tool for dependency management in PHP. It allows you to declare the dependent libraries your project needs and it will install them in your project for you. -- Composer Website.
+Using [Composer](https://getcomposer.org/) is the recommended way of installing the eBay SDK for PHP.
+
+> Composer is a tool for dependency management in PHP. It allows you to declare the dependent libraries your project needs and it will install them in your project for you. -- [Composer Website](https://getcomposer.org/).
+
 Installing the SDK with Composer is done as follows:
 
-Download and install Composer.
+1. Download and install Composer.
+    ```shell
+    curl -sS https://getcomposer.org/installer | php
+    ```
+2. Install the SDK.
+    ```shell
+    php composer.phar require dts/ebay-sdk-php
+    ````
+3. Require Composer's autoloader by adding the following line to the top of your code.
+    ```php
+    <?php
+    require 'vendor/autoload.php';
+    ```
 
-curl -sS https://getcomposer.org/installer | php
-Install the SDK.
+It is highly recommended that you read the Composer documentation at [getcomposer.org](https://getcomposer.org/) to fully understand how to install Composer, define dependencies and configure the autoloading.
 
-php composer.phar require dts/ebay-sdk-php
-Require Composer's autoloader by adding the following line to the top of your code.
+## Installing via Phar
 
-<?php
-require 'vendor/autoload.php';
-It is highly recommended that you read the Composer documentation at getcomposer.org to fully understand how to install Composer, define dependencies and configure the autoloading.
+Each release of the SDK comes with a [phar](https://www.php.net/manual/en/book.phar.php] archive. This contains all the classes and dependencies you need to run the SDK. You can download the phar from the [SDK releases](https://github.com/davidtsadler/ebay-sdk-php/releases). Using the phar in your project is as simple as including it in your scripts.
 
-Installing via Phar
-Each release of the SDK comes with a phar archive. This contains all the classes and dependencies you need to run the SDK. You can download the phar from the SDK releases. Using the phar in your project is as simple as including it in your scripts.
-
+```php
 require '/path/to/downloaded/phar/ebay-sdk-php.phar';
-Installing via Zip
-You can download a zip archive from the SDK releases which contains all the classes and dependencies you need to run the SDK. Unzip the archive into a directory of your choice and include the provided autoloader in your project's code.
+```
 
+## Installing via Zip
+
+You can download a zip archive from the [SDK releases](https://github.com/davidtsadler/ebay-sdk-php/releases) which contains all the classes and dependencies you need to run the SDK. Unzip the archive into a directory of your choice and include the provided autoloader in your project's code.
+
+```php
 require '/path/to/downloaded/zip/ebay-sdk-php-autoloader.php';
+```
