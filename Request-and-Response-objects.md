@@ -239,4 +239,4 @@ print_r($request->toArray());
 > 
 > The output from toArray can be passed to the constructor of a object to assign multiple properties.
 
-[<< Credentials](https://github.com/davidtsadler/ebay-sdk-php/wiki/Credentials) | [ >>]()
+[<< Credentials](https://github.com/davidtsadler/ebay-sdk-php/wiki/Credentials) | [RESTful Services >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/RESTful-Services)
