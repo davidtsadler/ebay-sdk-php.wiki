@@ -2,7 +2,7 @@ Each of the following guides describe the components that make up the eBay SDK f
 
 * [Configuration](https://github.com/davidtsadler/ebay-sdk-php/wiki/Configuration)
 * [Credentials](https://github.com/davidtsadler/ebay-sdk-php/wiki/Credentials)
-* Request and Response objects
+* [Request and Response objects](https://github.com/davidtsadler/ebay-sdk-php/wiki/Request-and-Response-objects)
 * RESTful Services
 * Uploading and downloading files
 * Promises
