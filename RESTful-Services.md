@@ -255,4 +255,4 @@ if ($response->getStatusCode() !== 200) {
 }
 ```
 
-[<< Request and Response Objects](https://github.com/davidtsadler/ebay-sdk-php/wiki/Request-and-Response-objects) | []()
+[<< Request and Response Objects](https://github.com/davidtsadler/ebay-sdk-php/wiki/Request-and-Response-objects) | [Uploading and downloading files >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/Uploading-and-downloading-files)
