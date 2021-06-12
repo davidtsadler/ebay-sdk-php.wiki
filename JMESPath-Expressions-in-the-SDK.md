@@ -1,10 +1,12 @@
-JMESPath allows you to declaratively specify how to extract elements from a JSON document. The eBay SDK for PHP allows you to use JMESPath expressions to declaratively extract data from an API response.
+[JMESPath](https://jmespath.org/) allows you to declaratively specify how to extract elements from a JSON document. The eBay SDK for PHP allows you to use JMESPath expressions to declaratively extract data from an API response.
 
-Extracting data from responses
-The SDK provides a search method where a JMESPath expression can be passed to extract data from a response object. Using an expression to query the data can reduce the amount of code in your projects and concisely express the data you are extracting.
+## Extracting data from responses
 
-The examples in this guide will extract data from the following response to a findItemsAdvanced operation. Each example shows how to extract data with and without using JMESPath expressions.
+The SDK provides a `search` method where a JMESPath expression can be passed to extract data from a response object. Using an expression to query the data can reduce the amount of code in your projects and concisely express the data you are extracting.
 
+The examples in this guide will extract data from the following response to a `findItemsAdvanced` operation. Each example shows how to extract data with and without using JMESPath expressions.
+
+```xml
 <?xml version='1.0' encoding='UTF-8'?>
 <findItemsAdvancedResponse xmlns="http://www.ebay.com/marketplace/search/v1/services">
   <searchResult count="4">
@@ -46,8 +48,11 @@ The examples in this guide will extract data from the following response to a fi
     </item>
   </searchResult>
 </findItemsAdvancedResponse>
-To reduce the amount of code the examples assume that the following was used to call the findItemsAdvanced operation.
+```
 
+To reduce the amount of code the examples assume that the following was used to call the `findItemsAdvanced` operation.
+
+```php
 //  How the request is filled in is not shown.
 $request = new Types\FindItemsAdvancedRequest();
 
@@ -55,17 +60,26 @@ $response = $service->findItemsAdvanced($request);
 
 // Work with just the searchResult from the response.
 $searchResult = $response->searchResult;
+```
+
 First, we show how to obtain an array of the item Ids by iterating through the items.
 
+```php
 $result  = [];
 foreach ($searchResult->item as $item) {
     $result[] = $item->itemId;
 }
+```
+
 Using a JMESPath expression the same example can re-written as:
 
+```php
 $result = $searchResult->search('item[].itemId');
-A var_dump($result) for both examples produce the following:
+```
 
+A `var_dump($result)` for both examples produce the following:
+
+```php
 Array
 (
     [0] => 282108587906
@@ -73,37 +87,55 @@ Array
     [2] => 302020618673
     [3] => 162150617662
 )
-We may only want to obtain the item Ids of those belonging to category 171228.
+```
 
+We may only want to obtain the item Ids of those belonging to category `171228`.
+
+```php
 $result  = [];
 foreach ($searchResult->item as $item) {
     if ($item->primaryCategory->categoryId === '171228') {
         $result[] = $item->itemId;
     }
 }
+```
+
 The above can be achieved by using a filter in the JMESPath expression.
 
+```php
 $result = $searchResult->search("item[?primaryCategory.categoryId == '171228'].itemId");
+```
+
 Again, both examples produce the same result:
 
+```php
 Array
 (
     [0] => 272319687567
     [1] => 162150617662
 )
+```
+
 Obtaining a total of the item's prices can be done with:
 
+```php
 $result = 0.00;
 foreach ($searchResult->item as $item) {
     $result += $item->sellingStatus->currentPrice->value;
 }
+```
+
 JMESPath provides a sum function for your expressions.
 
+```php
 $result = $searchResult->search('sum(item[].sellingStatus.currentPrice.value)');
-Both examples produce a result of 39.99.
+```
+
+Both examples produce a result of `39.99`.
 
 Extracting the item Id and price of the most expensive item can be done with the example below.
 
+```php
 $result = null;
 foreach ($searchResult->item as $item) {
     if (!$result || $result['price'] < $item->sellingStatus->currentPrice->value) {
@@ -113,18 +145,25 @@ foreach ($searchResult->item as $item) {
         ];
     }
 }
+```
+
 Using a JMESPath expression can reduce the amount of code.
 
+```php
 $result = $searchResult->search('max_by(item, &sellingStatus.currentPrice.value).{
     itemId: itemId,
     price: sellingStatus.currentPrice.value
 }');
+```
+
 Both examples produce an array with the following information:
 
+```php
 Array
 (
     [itemId] => 302020618673
     [price] => 15
 )
+```
 
 [<< Promises](https://github.com/davidtsadler/ebay-sdk-php/wiki/Promises)
