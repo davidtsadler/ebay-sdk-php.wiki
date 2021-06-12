@@ -23,4 +23,4 @@ The following guides will help you get up and running with the eBay SDK for PHP.
   * [Current Version](https://github.com/davidtsadler/ebay-sdk-php/wiki/Versioning#current-version)
   * [Service Versions](https://github.com/davidtsadler/ebay-sdk-php/wiki/Versioning#service-versions)
 
-[<< Guides](https://github.com/davidtsadler/ebay-sdk-php/wiki/Guides) | [Requirements >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/Requirements)
+[<< Guides](https://github.com/davidtsadler/ebay-sdk-php/wiki) | [Requirements >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/Requirements)
