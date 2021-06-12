@@ -112,3 +112,5 @@ assert($result === $promise->wait());
 ## Cancelling Promises
 
 Call the `cancel` method to cancel a promise. This has no effect if the promise has already been resolved. A cancelled promise is rejected with a `GuzzleHttp\Promise\RejectionException`.
+
+[<< Uploading and downloading files](https://github.com/davidtsadler/ebay-sdk-php/wiki/Uploading-and-downloading-files) | [JMESPath Expressions in the SDK >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/JMESPath-Expressions-in-the-SDK)
