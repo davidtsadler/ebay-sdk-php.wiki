@@ -1,13 +1,16 @@
-By using promises the eBay SDK for PHP enables asynchronous workflows to be used in your projects. Requests to the API can be done concurrently. The promise specification used by the SDK is Promises/A+.
+By using promises the eBay SDK for PHP enables asynchronous workflows to be used in your projects. Requests to the API can be done concurrently. The promise specification used by the SDK is [Promises/A+](https://promisesaplus.com/).
 
-Promises in the SDK
-A promise represents the eventual result of an asynchronous operation. The usual way of interacting with a promise is through it's then method. Callbacks registered via this method will receive either the eventual value or the reason why the promises was not fulfilled.
+## Promises in the SDK
 
-The SDK makes use of guzzlehttp/promises for implementing it's promises. Guzzle promises provide blocking and non-blocking workflows and can be used with any non-blocking event loop.
+A promise represents the eventual result of an asynchronous operation. The usual way of interacting with a promise is through it's `then` method. Callbacks registered via this method will receive either the eventual value or the reason why the promises was not fulfilled.
 
-Using Promises
+The SDK makes use of [guzzlehttp/promises](https://github.com/guzzle/promises) for implementing it's promises. Guzzle promises provide blocking and non-blocking workflows and can be used with any non-blocking event loop.
+
+## Using Promises
+
 A promise is returned whenever you call an operation with Async appended to the method name.
 
+```php
 use \DTS\eBaySDK\Shopping\Services;
 use \DTS\eBaySDK\Shopping\Types;
 
@@ -24,9 +27,13 @@ $promise->then(
         printf("An error occurred: %s\n", $reason->getMessage());
     }
 );
-Executing concurrent requests
+```
+
+## Executing concurrent requests
+
 Multiple requests can be composed together and executed concurrently.
 
+```php
 use \DTS\eBaySDK\Sdk;
 use \DTS\eBaySDK\Shopping\Types as Shopping;
 use \DTS\eBaySDK\Trading\Types as Trading;
@@ -54,9 +61,13 @@ printf(
     $results['shopping']->Timestamp->format('H:i (\G\M\T) \o\n l jS F Y'),
     $results['trading']->Item->Title
 );
-Chaining Promises
-By chaining then callbacks with other then callbacks it's possible to create a transformation pipeline.
+```
 
+## Chaining Promises
+
+By chaining `then` callbacks with other `then` callbacks it's possible to create a transformation pipeline.
+
+```php
 use \DTS\eBaySDK\Shopping\Services;
 use \DTS\eBaySDK\Shopping\Types;
 
@@ -69,9 +80,13 @@ $promise->then(function ($response) {
 })->then(function ($item) {
     printf("%s\n", $item->Title);
 });
-Synchronous Promises
-You can force any promise to complete synchronously by calling the wait method. If an exception is encountered during the calling of the wait method, the promise is rejected with the exception and the exception is thrown.
+```
 
+## Synchronous Promises
+
+You can force any promise to complete synchronously by calling the `wait` method. If an exception is encountered during the calling of the wait method, the promise is rejected with the exception and the exception is thrown.
+
+```php
 use \DTS\eBaySDK\Shopping\Services;
 use \DTS\eBaySDK\Shopping\Types;
 
@@ -84,10 +99,16 @@ try {
 } catch(\Exception $e) {
     printf("An error occurred: %s\n", $e->getMessage());
 }
+```
+
 Fulfilled promises will return the previously delivered value if the wait method is called again.
 
+```php
 $promise = $service->geteBayTimeAsync(new Types\GeteBayTimeRequestType());
 $result = $promise->wait() ;
 assert($result === $promise->wait());
-Cancelling Promises
-Call the cancell method to cancel a promise. This has no effect if the promise has already been resolved. A cancelled promise is rejected with a GuzzleHttp\Promise\RejectionException.
+```
+
+## Cancelling Promises
+
+Call the `cancel` method to cancel a promise. This has no effect if the promise has already been resolved. A cancelled promise is rejected with a `GuzzleHttp\Promise\RejectionException`.
