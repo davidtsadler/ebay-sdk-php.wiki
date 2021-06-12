@@ -234,4 +234,4 @@ public static function defaultProvider(array $config = [])
 }
 ```
 
-[<< Credentials] (https://github.com/davidtsadler/ebay-sdk-php/wiki/Credentials) | [>>]()
+[<< Credentials] (https://github.com/davidtsadler/ebay-sdk-php/wiki/Credentials) | [Request and Response Objects >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/Request-and-Response-objects)
