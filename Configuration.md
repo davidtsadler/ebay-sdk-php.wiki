@@ -84,7 +84,7 @@ $shopping = new ShoppingService();
 
 * Type `string`
 * Services `Account, Analytics, Browse, Feed, Fulfillment, Inventory, Marketing, Metadata, Order, Trading, Taxonomy`
-* Required true, except for the Trading service.
+* Required `true`, except for the Trading service.
 
 All eBay RESTful services use OAuth 2.0 access tokens for application authentication and user `authorization`. The token passed via authorization can be either an User or Application token. You must ensure that the token has the require scope for the operation that you are calling.
 
@@ -96,7 +96,7 @@ All eBay RESTful services use OAuth 2.0 access tokens for application authentica
 
 * Type `string`
 * Services `BulkDataExchange, BusinessPoliciesManagement, Feedback, FileTransfer, PostOrder, RelatedItemsManagement, ResolutionCaseManagement, ReturnManagement, Trading`.
-* Required true, except for the Trading service.
+* Required `true`, except for the Trading service.
 
 Some services require an Auth'n'auth token before you can perform operations on behalf of an eBay user. This token can be provided via the `authToken` option.
 
@@ -247,11 +247,13 @@ $service = new FindingService([
 
 The unique string identifier for the eBay site your API requests are to be sent to. For example, you would pass the value EBAY-US to specify the eBay US site. A complete list of eBay global IDs is available.
 
-httpHandler
-Type
-callable
+### httpHandler
+
+*Type `callable`
+
 By default the SDK uses a Guzzle 6 client to handle the sending and receiving HTTP messages. By providing your own httpHandler you can use a HTTP client that best meets your project's requirments. A httpHandler accepts a Psr\Http\Message\RequestInterface object and an array of httpOptions, and returns a GuzzleHttp\Promise\PromiseInterface that is fulfilled with a Psr\Http\Message\ResponseInterface object or rejected with an \Exception.
 
+```php
 use DTS\eBaySDK\Finding\Services\FindingService;
 
 $httpHandler = function (Psr\Http\Message\RequestInterface $request, array $options) {
@@ -268,16 +270,21 @@ $service = new FindingService([
     'globalId'   => 'EBAY-US',
     'httpHandler'    => $httpHandler
 ]);
-httpOptions
-Type
-array
+```
+
+### httpOptions
+
+* Type `array`
+
 An array of HTTP options that will be passed to the HTTP client. The SDK supports the following options:
 
-connect_timeout
-Type
-float
+### connect_timeout
+
+* Type `float`
+
 A float specifying the number of seconds to wait when trying to connect to the API. Use 0 to wait indefinitely.
 
+```php
 use DTS\eBaySDK\Finding\Services\FindingService;
 
 $service = new FindingService([
@@ -287,11 +294,15 @@ $service = new FindingService([
         'connect_timeout' => 1.5
     ]
 ]);
-curl
-Type
-array
+```
+
+### curl
+
+* Type `array`
+
 Depending on your project's requirments you may find that you need to set custom cURL options. This can be done by passing an associative array of CURLOPT_XXX options.
 
+```php
 use DTS\eBaySDK\Finding\Services\FindingService;
 
 $service = new FindingService([
@@ -304,26 +315,33 @@ $service = new FindingService([
         ]
     ]
 ]);
-debug
-Type
-bool|resource
+```
+
+### debug
+
+* Type `bool|resource`
+
 Pass true to instruct the HTTP handler to output debug information to STDOUT. Alternatively pass resource as return from fopen to write to a specific PHP stream. The information provided will vary between HTTP handlers.
 
-delay
-Type
-int
+### delay
+
+* Type `int`
+
 The number of milliseconds to delay before sending the request.
 
-http_errors
-Type
-bool
+### http_errors
+
+* Type `bool`
+
 Set to false to disable throwing exceptions on an HTTP protocol errors (i.e., 4xx and 5xx responses). Exceptions are thrown by default when HTTP protocol errors are encountered.
 
-proxy
-Type
-string|array
+### proxy
+
+* Type `string|array`
+
 If you are connecting to the API through a proxy pass a string specifying the proxy or pass an array to specify several proxies.
 
+```php
 use DTS\eBaySDK\Finding\Services\FindingService;
 
 $service = new FindingService([
@@ -344,11 +362,15 @@ $service = new FindingService([
         ]
     ]
 ]);
-timeout
-Type
-float
+```
+
+### timeout
+
+* Type `float`
+
 A float specifying the number of seconds to wait for a response from the API. Use 0 to wait indefinitely.
 
+```php
 use DTS\eBaySDK\Finding\Services\FindingService;
 
 $service = new FindingService([
@@ -358,28 +380,33 @@ $service = new FindingService([
         'timeout' => 1.5
     ]
 ]);
-verify
-Type
-bool|string
+```
+
+### verify
+
+* Type `bool|string`
+
 Control the SSL certificate verification behavior of the request.
 
 Set to true to enable SSL/TLS certificate verification. The SDK will use the default CA bundle provided by the operating system.
 Set to false to disable verification. You should not do this in production as the SDK will connect to the API using an insecure connection.
 Pass a string that is the path to the CA bundle to be used by the SDK.
-marketplaceId
-Type
-string
-Services
-Account, Analytics, Browse, Feed, Fulfillment, Inventory, Marketing, Metadata, Order, Taxonomy
+
+### marketplaceId
+
+* Type `string`
+* Services `Account, Analytics, Browse, Feed, Fulfillment, Inventory, Marketing, Metadata, Order, Taxonomy`
+
 The string identifier for the eBay site your API requests are to be sent to. For example, you would pass the value EBAY-UK to specify the eBay UK site.
 
-profile
-Type
-string
-Services
-BulkDataExchange, BusinessPoliciesManagement, Feedback, FileTransfer, Finding, HalfFinding, Merchandising, Product, ProductMetadata, RelatedItemsManagement, ResolutionCaseManagement, ReturnManagement, Shopping, Trading.
+### profile
+
+* Type `string`
+* Services `BulkDataExchange, BusinessPoliciesManagement, Feedback, FileTransfer, Finding, HalfFinding, Merchandising, Product, ProductMetadata, RelatedItemsManagement, ResolutionCaseManagement, ReturnManagement, Shopping, Trading.`
+
 Specifies the name of a profile within the ini file that is located in your HOME directory. The SDK will attempt to load the credentials from this profile. Note that the credentials option and EBAY_SDK_PROFILE environment variable are both ignored if this option is specified.
 
+```php
 use DTS\eBaySDK\Finding\Services\FindingService;
 
 $service = new FindingService([
@@ -387,78 +414,90 @@ $service = new FindingService([
     'globalId'   => 'EBAY-US',
     'profile'    => 'production'
 ]);
-requestLanguage
-Type
-string
-Services
-Account, Analytics, Browse, Feed, Fulfillment, Inventory, Marketing, Metadata, Order, Taxonomy
+```
+
+### requestLanguage
+
+* Type `string`
+* Services `Account, Analytics, Browse, Feed, Fulfillment, Inventory, Marketing, Metadata, Order, Taxonomy`
+
 This configuration option will set the Content-Language HTTP header for the request.
 
-responseLanguage
-Type
-string
-Services
-Account, Analytics, Browse, Feed, Fulfillment, Inventory, Marketing, Metadata, Order, Taxonomy
+### responseLanguage
+
+* Type `string`
+* Services `Account, Analytics, Browse, Feed, Fulfillment, Inventory, Marketing, Metadata, Order, Taxonomy`
+
 This configuration option will set the Accept-Language HTTP header for the request.
 
-ruName
-Type
-string
-Services
-OAuth
-Required
-true
+### ruName
+
+* Type `string`
+* Services `OAuth`
+* Required `true`
+
 This is the eBay Redirect URL name. eBay assigns two unique RuName values to your application, one for the Sandbox and another for the Production environment.
 
-sandbox
-Type
-bool
+### sandbox
+
+* Type `bool`
+
 eBay provides a sandbox environment for testing your API calls. Pass true to tell the SDK to use this sandbox. By default the SDK will always use the production environment.
 
-siteId
-Type
-string|integer
-Services
-Shopping, Trading.
-Required For
-Trading
+### siteId
+
+* Type `string|integer`
+* Services `Shopping, Trading.`
+* Required For Trading
+
 The unique numerical identifier for the eBay site your API requests are to be sent to. For example, you would pass the value 3 to specify the eBay UK site. A complete list of eBay site IDs is available.
 
-trackingId
-Type
-string
-Services
-Shopping
+### trackingId
+
+* Type `string`
+* Services `Shopping`
+
 Affiliate parameter for applications that have registered on the eBay Partner Network.
 
-trackingPartnerCode
-Type
-string
-Services
-Shopping
+### trackingPartnerCode
+
+* Type `string`
+* Services `Shopping`
+
 Affiliate parameter for applications that have registered on the eBay Partner Network.
 
-Managing the configuration
+## Managing the configuration
+
 There are two methods available that allow you to manage the configuration during the lifetime of a service object.
 
-getConfig
+### getConfig
+
 You can get the value of any configuration option by just passing its name to the getConfig method.
 
+```php
 $globalId = $service->getConfig('globalId');
 
 assert('$globalId === "EBAY-US"');
-By passing no paramters all options are returned as an associative array.
+```
 
+By passing no parameters all options are returned as an associative array.
+
+```php
 $options = $service->getConfig();
 
 assert('$options["globalId"] === "EBAY-US"');
 assert('$options["sandbox"] === true');
-setConfig
+```
+
+### setConfig
+
 You can pass an associative array to the setConfig method to set multiple configuration options.
 
+```php
 $service->setConfig([
     'apiVersion' => '1.13.0',
     'globalId'   => 'EBAY-US'
 ]);
+```
 
 [<< SDK Guides](https://github.com/davidtsadler/ebay-sdk-php/wiki/SDK-Guides) | [Credentials >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/Credentials)
