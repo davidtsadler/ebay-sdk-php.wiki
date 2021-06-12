@@ -40,4 +40,4 @@ You can download a zip archive from the [SDK releases](https://github.com/davidt
 require '/path/to/downloaded/zip/ebay-sdk-php-autoloader.php';
 ```
 
-[<< Requirements](https://github.com/davidtsadler/ebay-sdk-php/wiki/Requirements) | [Basic SDK Usage](https://github.com/davidtsadler/ebay-sdk-php/wiki/Basic-SDK-Usage)
+[<< Requirements](https://github.com/davidtsadler/ebay-sdk-php/wiki/Requirements) | [Basic SDK Usage >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/Basic-SDK-Usage)
