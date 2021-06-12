@@ -48,4 +48,4 @@ if ($response->hasAttachment()) {
 }
 ```
 
-[<< RESTful Services](https://github.com/davidtsadler/ebay-sdk-php/wiki/RESTful-Services) |
+[<< RESTful Services](https://github.com/davidtsadler/ebay-sdk-php/wiki/RESTful-Services) | [Promises >>](https://github.com/davidtsadler/ebay-sdk-php/wiki/Promises)
