@@ -193,3 +193,6 @@ public static function defaultProvider(array $config = [])
         )
     );
 }
+
+
+[<< Credentials] (https://github.com/davidtsadler/ebay-sdk-php/wiki/Credentials) | [>>]()
