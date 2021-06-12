@@ -1,9 +1,9 @@
 In order to authenticate requests, eBay services require you to provide your [development keys](https://developer.ebay.com/DevZone/guides/features-guide/default.html#Basics/call-developmentkeys.html). These keys are your AppID, CertID, and DevID. These keys are provided to a service via the "credentials" configuration option. This guide demonstrates how to provide your credentials to the SDK using one of the following methods:
 
-* [Environment Credentials]()
-* [Credentials Profiles]()
-* [Hardcoded Credentials]()
-* [Credentials Provider]()
+* [Environment Credentials](https://github.com/davidtsadler/ebay-sdk-php/wiki/Credentials#using-credentials-from-environment-variables)
+* [Credentials Profiles](https://github.com/davidtsadler/ebay-sdk-php/wiki/Credentials#using-a-credentials-ini-file)
+* [Hardcoded Credentials](https://github.com/davidtsadler/ebay-sdk-php/wiki/Credentials#using-hard-coded-credentials)
+* [Credentials Provider](https://github.com/davidtsadler/ebay-sdk-php/wiki/Credentials#using-a-credentials-provider)
 
 >Note
 >
@@ -66,7 +66,7 @@ $service = new FindingService([
 >
 > Hard-coding your credentials can be dangerous. There is the potential to accidentally commit these details into a SCM repository, thereby exposing your credentials to people. It also makes it difficult to change your credentials in the future.
 
-### Using a credentials provider
+## Using a credentials provider
 
 A credentials provider is a function that returns an object that is an instance of the `DTS\eBaySDK\Credentials\CredentialsInterface` interface. If the provider is unable to supply the credentials it should return an instance of `InvalidArgumentException` whose message states the reason for the failure.
 
@@ -106,7 +106,7 @@ $service = new FindingService([
 ]);
 ```
 
-## ini provider
+### ini provider
 
 `DTS\eBaySDK\Credentials\CredentialsProvider::ini` attempts to load credentials from an [credential file](). The SDK will by default attempt to load the "default" profile from a file located at `~/.ebay_sdk/credentials`.
 
@@ -142,7 +142,7 @@ $service = new FindingService([
 ]);
 ```
 
-## defaultProvider provider
+### defaultProvider provider
 
 `DTS\eBaySDK\Credentials\CredentialsProvider::defaultProvider` is the default credentials provider. This provider is used if you omit a `credentials` configuration option when creating a service. It first attempts to load credentials from the environment variables and then from an ini file.
 
@@ -150,7 +150,7 @@ $service = new FindingService([
 > 
 > The result of the default provider is automatically memoized.
 
-## Creating a custom provider
+### Creating a custom provider
 
 Credential providers are functions that when invoked return an object that implements the `DTS\eBaySDK\Credentials\CredentialsInterface` interface or that will return an `InvalidArgumentException` instance upon failure.
 
@@ -182,7 +182,7 @@ public static function env()
 }
 ```
 
-## Memoizing Credentials
+### Memoizing Credentials
 
 It is sometimes necessary to create a credentials provider that remembers the previous return value. This can be useful for performance when loading credentials is an expensive operation or when using the `DTS\eBaySDK\Sdk` class to share a credentials provider across multiple services. You can add memoization to a credentials provider by wrapping the credentials provider function in a `memoize` function:
 
